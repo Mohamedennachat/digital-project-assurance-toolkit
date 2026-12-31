@@ -1,0 +1,12 @@
+test_id,req_id,description,result,tester,test_date
+T-001,REQ-001,"Start a return from order history on desktop and mobile",Pass,A. Fassi,2026-11-20
+T-002,REQ-003,"Pilot customers complete the return form on a phone",Pass,A. Fassi,2026-11-24
+T-003,REQ-004,"Non-CS user attempts to open a return record",Pass,R. Bouzid,2026-11-25
+T-004,REQ-005,"Refund status compared with finance system for 20 sample returns",Fail,A. Fassi,2026-12-02
+T-005,REQ-006,"Customer view checked for hidden internal comments",Pass,R. Bouzid,2026-12-03
+T-006,REQ-007,"Invoice matching run on the monthly sample",Pass,K. Mansouri,2026-12-03
+T-007,REQ-008,"Same supplier invoice submitted twice",Pass,K. Mansouri,2026-12-04
+T-008,REQ-010,"Search for training materials from the intranet home page",Not run,C. Mernissi,
+T-009,REQ-011,"Training record check for frontline agents",Not run,C. Mernissi,
+T-010,REQ-012,"Loyalty balance compared for test accounts",Pass,K. Mansouri,2026-12-08
+T-011,REQ-013,"Label email timing measured over 20 approvals",Fail,A. Fassi,2026-12-09

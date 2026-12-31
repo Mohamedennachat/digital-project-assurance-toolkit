@@ -1,0 +1,6 @@
+need_id,title,stakeholder,business_owner,priority,status
+N-01,Self-service returns portal,Customer Service,Head of Customer Service,High,Approved
+N-02,Supplier invoice matching,Finance,Finance Director,High,Approved
+N-03,Staff training on the new portal,HR,HR Manager,Medium,In review
+N-04,Loyalty points on customer dashboard,Marketing,Marketing Lead,Low,Draft
+N-05,Warehouse returns tracking,Operations,Operations Manager,Medium,Approved

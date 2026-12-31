@@ -1,0 +1,16 @@
+user_id,name,role,department,account_status,last_review_date
+U-001,Amira Karimi,CS-Agent,Customer Service,Active,2026-11-15
+U-002,Youssef Benjelloun,Finance-Viewer,Finance,Active,2026-10-20
+U-003,Lina Benkirane,Create Vendor,Procurement,Active,2026-11-02
+U-003,Lina Benkirane,Approve Payment,Procurement,Active,2026-11-02
+U-004,Omar Tazi,Report Viewer,Operations,Active,2026-08-15
+U-005,Nadia Chraibi,CS-Agent,Customer Service,Active,2026-12-01
+U-006,Karim El Idrissi,Report Viewer,Operations,Active,2026-11-20
+U-006,Karim El Idrissi,CS-Lead,Customer Service,Active,2026-11-20
+U-006,Karim El Idrissi,Finance-Viewer,Finance,Active,2026-11-20
+U-006,Karim El Idrissi,Create Purchase Order,Procurement,Active,2026-11-20
+U-006,Karim El Idrissi,System Admin,IT,Active,2026-11-20
+U-007,Sofia Bennani,Approve Invoice,Finance,Inactive,2026-11-30
+U-008,Hamza Berrada,Create Purchase Order,Procurement,Active,2026-11-10
+U-009,Salma Ouazzani,CS-Lead,Customer Service,Active,2026-12-05
+U-010,Rachid Bouzid,System Admin,IT,Active,2026-10-30
