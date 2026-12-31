@@ -1,0 +1,43 @@
+# Steering Committee Pack: {{ project_name }}
+
+**Reporting date:** {{ as_of_date }}
+**Overall project status:** {{ overall }}
+
+All data in this pack is synthetic and was created for demonstration.
+
+## 1. Status by need
+
+| Need | Title | RAG | Tests passed | Tests failed | Not run |
+|---|---|---|---|---|---|
+{% for row in traceability %}
+| {{ row.need_id }} | {{ row.title }} | {{ row.rag }} | {{ row.tests_passed }} of {{ row.tests }} | {{ row.tests_failed }} | {{ row.tests_not_run }} |
+{% endfor %}
+
+## 2. Open High findings
+
+{% for f in high_findings %}
+- **{{ f.object_id }}** ({{ f.check }}): {{ f.description }} Owner: {{ f.owner }}.
+{% else %}
+None.
+{% endfor %}
+
+## 3. Decisions needed
+
+Items that need a sponsor's call, not only a fix by the owner.
+
+{% for f in decisions %}
+- **{{ f.object_id }}**: {{ f.description }} Suggested action: {{ f.suggested_action }}
+{% else %}
+None.
+{% endfor %}
+
+## 4. Test progress
+
+{{ totals.tests }} tests across all needs: {{ totals.tests_passed }} passed, {{ totals.tests_failed }} failed, {{ totals.tests_not_run }} not run.
+
+## 5. Access control summary
+
+{{ access_summary.High }} High and {{ access_summary.Medium }} Medium access findings.
+{% for f in access %}
+- **{{ f.object_id }}** ({{ f.severity }}): {{ f.description }}
+{% endfor %}

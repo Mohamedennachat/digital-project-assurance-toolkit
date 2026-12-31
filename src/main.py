@@ -8,9 +8,11 @@ from src.loader import load_csv, load_rules
 from src.quality_checks import check_requirement_quality
 from src.rag import need_rag, overall_rag
 from src.security_checks import check_security_by_design
+from src.steering_pack import build_context, render_steering_pack
 from src.traceability import check_traceability
 
 OUTPUT_DIR = Path("output")
+PROJECT_NAME = "Customer returns and supplier invoicing (sample)"
 FINDING_COLUMNS = [
     "finding_id", "check", "object_id", "severity",
     "description", "owner", "suggested_action",
@@ -95,6 +97,7 @@ def main():
     findings = collect_findings(needs, requirements, tests, user_roles, rules)
     need_map = build_need_map(needs, requirements, tests)
     traceability = build_traceability(needs, requirements, tests, findings, need_map)
+    overall = overall_rag([r["rag"] for r in traceability])
 
     OUTPUT_DIR.mkdir(exist_ok=True)
     pd.DataFrame(findings, columns=FINDING_COLUMNS).to_csv(
@@ -103,15 +106,22 @@ def main():
     pd.DataFrame(traceability, columns=TRACE_COLUMNS).to_csv(
         OUTPUT_DIR / "traceability.csv", index=False
     )
+    context = build_context(
+        PROJECT_NAME, rules["as_of_date"], overall, traceability, findings
+    )
+    (OUTPUT_DIR / "steering_pack.md").write_text(
+        render_steering_pack(context), encoding="utf-8"
+    )
 
     counts = {s: sum(1 for f in findings if f["severity"] == s)
               for s in ("High", "Medium", "Low")}
     print(f"Findings: {len(findings)} "
           f"(High {counts['High']}, Medium {counts['Medium']}, Low {counts['Low']})")
-    print(f"Overall project status: {overall_rag([r['rag'] for r in traceability])}")
+    print(f"Overall project status: {overall}")
     for row in traceability:
         print(f"  {row['need_id']}  {row['rag']:<6} {row['title']}")
-    print(f"Outputs written to {OUTPUT_DIR}/")
+    print(f"Outputs written to {OUTPUT_DIR}/ "
+          "(findings.csv, traceability.csv, steering_pack.md)")
 
     return 1 if counts["High"] else 0
 
