@@ -1,0 +1,33 @@
+# Rules used by the quality, traceability, security and access checks.
+# Change values here; the code reads them and does not hard-code them.
+
+vague_terms:
+  - fast
+  - user-friendly
+  - easy
+  - robust
+  - intuitive
+  - seamless
+
+min_acceptance_criteria_length: 30
+
+sensitive_data_types:
+  - personal
+  - financial
+  - user_access
+
+security_terms:
+  - access control
+  - logging
+  - encryption
+
+sod_conflicts:
+  - [Create Vendor, Approve Payment]
+  - [Create Purchase Order, Approve Invoice]
+
+max_roles_per_user: 4
+
+review_max_age_days: 90
+
+# Reporting date for the sample run. Kept fixed so the same inputs always give the same outputs.
+as_of_date: 2026-12-31
