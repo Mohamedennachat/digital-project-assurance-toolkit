@@ -18,8 +18,8 @@ sensitive_data_types:
 
 security_terms:
   - access control
-  - logging
-  - encryption
+  - log
+  - encrypt
 
 sod_conflicts:
   - [Create Vendor, Approve Payment]
