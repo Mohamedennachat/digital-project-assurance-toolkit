@@ -1,0 +1,6 @@
+need_id,title,requirements,tests,tests_passed,tests_failed,tests_not_run,pass_rate,rag
+N-01,Self-service returns portal,REQ-001; REQ-002; REQ-003; REQ-004; REQ-005; REQ-006; REQ-013; REQ-015,6,4,2,0,67%,Red
+N-02,Supplier invoice matching,REQ-007; REQ-008; REQ-009; REQ-014,2,2,0,0,100%,Red
+N-03,Staff training on the new portal,REQ-010; REQ-011,2,0,0,2,0%,Amber
+N-04,Loyalty points on customer dashboard,REQ-012,1,1,0,0,100%,Green
+N-05,Warehouse returns tracking,,0,0,0,0,n/a,Red

@@ -1,0 +1,20 @@
+finding_id,check,object_id,severity,description,owner,suggested_action
+F-001,requirement_quality,REQ-002,Medium,"Acceptance criteria are missing or too short (5 characters, minimum 30).",L. Haddad,Write a testable acceptance criterion with a measurable condition.
+F-002,requirement_quality,REQ-002,Low,"Description uses the vague term ""fast"".",L. Haddad,Replace the term with a measurable target.
+F-003,requirement_quality,REQ-003,Low,"Description uses the vague term ""user-friendly"".",M. Saidi,Replace the term with a measurable target.
+F-004,requirement_quality,REQ-009,High,Requirement has no owner.,Unassigned,Assign a named owner before the next steering committee.
+F-005,requirement_quality,REQ-010,Medium,"Acceptance criteria are missing or too short (0 characters, minimum 30).",C. Mernissi,Write a testable acceptance criterion with a measurable condition.
+F-006,requirement_quality,REQ-010,Low,"Description uses the vague term ""easy"".",C. Mernissi,Replace the term with a measurable target.
+F-007,security_by_design,REQ-005,High,"Sensitive (financial) requirement has no security note covering access control, logging or encryption.",M. Saidi,"Add a security note stating how access is controlled, actions are logged, or data is encrypted."
+F-008,security_by_design,REQ-008,High,"Sensitive (financial) requirement has no security note covering access control, logging or encryption.",P. Dubois,"Add a security note stating how access is controlled, actions are logged, or data is encrypted."
+F-009,traceability,N-05,High,Need has no linked requirement.,Operations Manager,"Write requirements that cover this need, or record that it is out of scope."
+F-010,traceability,REQ-002,Medium,Requirement has no linked test.,L. Haddad,Add a test that verifies this requirement's acceptance criteria.
+F-011,traceability,REQ-009,High,Requirement has no linked test.,Unassigned,Add a test that verifies this requirement's acceptance criteria.
+F-012,traceability,REQ-014,High,Requirement has no linked test.,P. Dubois,Add a test that verifies this requirement's acceptance criteria.
+F-013,traceability,REQ-015,Medium,Requirement has no linked test.,M. Saidi,Add a test that verifies this requirement's acceptance criteria.
+F-014,open_defect,T-004,High,Test failed against REQ-005.,M. Saidi,"Log a defect, fix it, and re-run the test before go-live."
+F-015,open_defect,T-011,High,Test failed against REQ-013.,L. Haddad,"Log a defect, fix it, and re-run the test before go-live."
+F-016,access_control,U-003,High,Holds conflicting roles: Create Vendor and Approve Payment.,Access review owner,Remove one of the conflicting roles or document a compensating control.
+F-017,access_control,U-004,Medium,Last access review was 138 days ago; the limit is 90.,Access review owner,Schedule an access review for this account.
+F-018,access_control,U-006,Medium,Holds 5 roles; the limit is 4.,Access review owner,Review whether every role is needed for the user's job.
+F-019,access_control,U-007,High,Inactive account still holds active roles.,Access review owner,Remove all roles from the account and record the change.
