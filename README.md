@@ -60,7 +60,7 @@ python -m venv .venv
 
 pip install pandas pyyaml pytest jinja2
 
-python -m pytest tests -v       # 42 tests
+python -m pytest tests -v       # 43 tests
 
 python -m src.main              # writes output/ and sets the exit code
 
@@ -101,5 +101,6 @@ output/                    generated files from the sample run
 ## Background
 
 The rules follow common consulting and audit practice: requirements traceable to tests, segregation of duties, and access reviews. The project was built as a portfolio piece for IT consulting and audit roles, and it reflects a project owner's view of readiness for steering committees.
+
 
 

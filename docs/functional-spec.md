@@ -93,7 +93,8 @@ All inputs are CSV files in `data/sample/`, except rules, which are in YAML in `
 
 Written to `output/` on each run:
 
-- **findings.csv:** `finding_id`, `check`, `object_id`, `severity`, `description`, `owner`, `suggested_action`
+- **findings.csv:** `finding_id`, `check`, `need_id`, `object_id`, `severity`, `description`, `owner`, `suggested_action`. User-level access findings have `need_id` set to `n/a`.
+
 - **traceability.csv:** one row per need, with linked requirements, test counts (passed, failed, not run), test pass rate, and RAG status
 - **steering_pack.md:** generated from `templates/steering_pack.md.j2`, containing:
   - overall status and RAG per need
