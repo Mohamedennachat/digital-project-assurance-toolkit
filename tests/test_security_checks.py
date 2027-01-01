@@ -48,3 +48,7 @@ def test_sensitive_without_note_is_high():
 def test_note_without_security_term_is_high():
     findings = run(make_req(security_note="The data is shown to the team."))
     assert [f["severity"] for f in findings] == ["High"]
+
+def test_catalog_does_not_count_as_logging():
+    findings = run(make_req(security_note="The catalog is shown to staff."))
+    assert [f["severity"] for f in findings] == ["High"]

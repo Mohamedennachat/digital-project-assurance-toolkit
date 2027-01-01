@@ -60,7 +60,7 @@ python -m venv .venv
 
 pip install pandas pyyaml pytest jinja2
 
-python -m pytest tests -v       # 41 tests
+python -m pytest tests -v       # 42 tests
 
 python -m src.main              # writes output/ and sets the exit code
 
@@ -91,8 +91,6 @@ output/                    generated files from the sample run
 ```
 
 ## Limitations
-
-- Security terms match as substrings, so "log" also matches "catalog". Whole-word matching is a planned change.
 
 - Access findings describe users, not needs, so they don't change any need's RAG status. Linking users to needs needs another input file.
 

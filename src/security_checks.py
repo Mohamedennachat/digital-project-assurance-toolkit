@@ -1,4 +1,11 @@
+import re
+
 CHECK = "security_by_design"
+
+
+def _has_security_term(note, terms):
+    """Match each term at the start of a word, so 'log' matches 'logged' but not 'catalog'."""
+    return any(re.search(r"\b" + re.escape(term), note) for term in terms)
 
 
 def check_security_by_design(requirements, rules):
@@ -14,7 +21,7 @@ def check_security_by_design(requirements, rules):
 
         req_id = row["req_id"].strip()
         note = row["security_note"].strip().lower()
-        if any(term in note for term in terms):
+        if _has_security_term(note, terms):
             continue
 
         findings.append({
