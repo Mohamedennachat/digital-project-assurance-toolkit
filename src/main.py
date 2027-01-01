@@ -14,7 +14,7 @@ from src.traceability import check_traceability
 OUTPUT_DIR = Path("output")
 PROJECT_NAME = "Customer returns and supplier invoicing (sample)"
 FINDING_COLUMNS = [
-    "finding_id", "check", "object_id", "severity",
+    "finding_id", "check", "need_id", "object_id", "severity",
     "description", "owner", "suggested_action",
 ]
 TRACE_COLUMNS = [
@@ -54,6 +54,13 @@ def build_need_map(needs, requirements, tests):
             need_map[test["test_id"].strip()] = need_id
 
     return need_map
+
+
+def attach_need_ids(findings, need_map):
+    """Add the need each finding belongs to. User-level findings get 'n/a'."""
+    for finding in findings:
+        finding["need_id"] = need_map.get(finding["object_id"], "n/a")
+    return findings
 
 
 def build_traceability(needs, requirements, tests, findings, need_map):
@@ -96,6 +103,7 @@ def main():
 
     findings = collect_findings(needs, requirements, tests, user_roles, rules)
     need_map = build_need_map(needs, requirements, tests)
+    attach_need_ids(findings, need_map)
     traceability = build_traceability(needs, requirements, tests, findings, need_map)
     overall = overall_rag([r["rag"] for r in traceability])
 
